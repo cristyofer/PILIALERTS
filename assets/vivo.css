@@ -207,3 +207,7 @@ body.no-passeio .redes-lado,body.em-filme .redes-lado{opacity:0;transform:transl
   .barra-redes{display:block;margin-left:auto;font-size:12.5px;font-weight:600;color:#d2d2d7;padding:6px 12px;border-radius:99px;border:1px solid var(--borda)}
   .barra .barra-redes + .botao-mini{margin-left:8px}
 }
+
+/* topo: some aos poucos embaixo, sem linha de corte */
+.abertura{-webkit-mask-image:linear-gradient(#000 calc(100% - 110px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
+.abertura .desce{transition:opacity .2s}

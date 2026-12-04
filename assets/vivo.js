@@ -171,12 +171,16 @@
   const abertura = $('#abertura');
   const aberturaConteudo = $('#abertura-conteudo');
   const logoAbertura = $('#logo-abertura');
+  const desce = $('.abertura .desce');
   function atualizaAbertura() {
     const y = scrollY, hh = innerHeight;
-    if (y > hh * 1.2) return;
+    if (y > (abertura.offsetHeight || hh) * 1.2) return;
     const p = lim(y / hh);
-    aberturaConteudo.style.transform = `translateY(${(y * .35).toFixed(1)}px)`;
-    aberturaConteudo.style.opacity = (1 - p * 1.3).toFixed(3);
+    // o texto sobe um pouco mais devagar e some antes de chegar na borda de baixo
+    const alt = abertura.offsetHeight || hh;
+    aberturaConteudo.style.transform = `translateY(${(-y * .12).toFixed(1)}px)`;
+    aberturaConteudo.style.opacity = lim(1.25 - (y / alt) * 1.6).toFixed(3);
+    if (desce) desce.style.opacity = lim(1 - p * 5).toFixed(3);
     const l3 = logoAbertura.querySelector('.l3d');
     if (l3) l3.style.transform = `scale(${(1 + p * .9).toFixed(3)})`;
     void abertura;
