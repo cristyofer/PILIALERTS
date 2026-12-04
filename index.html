@@ -6,12 +6,13 @@
 <title>PILI — PILI ALERTS, PILI Stream, PILI BOT, PILI UPGRADE SOUND e PILI AUDIO</title>
 <meta name="description" content="PILI ALERTS é um programa de alertas e overlays para quem transmite ao vivo no TikTok, YouTube, Twitch e Kick — tudo numa única tela, ao mesmo tempo. Conheça também PILI Stream, PILI BOT, PILI UPGRADE SOUND e PILI AUDIO.">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="PILI — feito para quem vive ao vivo">
+<meta property="og:title" content="PILI — os programas que fazem a sua live rodar">
 <meta property="og:description" content="PILI ALERTS, PILI Stream, PILI BOT, PILI UPGRADE SOUND e PILI AUDIO.">
 <meta property="og:image" content="logo.png">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="assets/site.css?v=3">
-<link rel="stylesheet" href="assets/vivo.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/vivo.css?v=4">
+<link rel="stylesheet" href="assets/telas.css?v=4">
 </head>
 <body>
 
@@ -21,12 +22,12 @@
     <symbol id="i-whats" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8C29 8.7 23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5 0-.2-.3-.3-.6-.5z"/></symbol>
     <symbol id="i-play" viewBox="0 0 10 12"><path fill="currentColor" d="M0 0l10 6-10 6z"/></symbol>
     <symbol id="i-p" viewBox="250 190 560 600"><path fill="currentColor" d="M280 218 L700 218 L782 298 L782 450 L703 527 L493 527 L493 758 L437 758 L390 712 L390 435 L678 435 L678 313 L427 313 Z M305 338 L493 338 L493 410 L420 410 Z"/></symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="ic-sino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol><symbol id="ic-tesoura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/></symbol><symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="ic-antena" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><path d="M12 14v7M8.5 8.5a5 5 0 0 1 7 0M5.5 5.5a9.2 9.2 0 0 1 13 0"/></symbol><symbol id="ic-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="ic-trilhas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M12 4v16M18 4v16"/><path d="M4 8h4M10 14h4M16 10h4"/></symbol><symbol id="ic-ajuste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol><symbol id="ic-blocos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol><symbol id="ic-recibo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol><symbol id="ic-assumir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 11l2 2 4-4"/></symbol><symbol id="ic-equipe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14a5 5 0 0 1 4.5 5"/></symbol><symbol id="ic-fone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v5H4zM17 15h3v5h-3z"/></symbol><symbol id="ic-mira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></symbol><symbol id="ic-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></symbol><symbol id="ic-globo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="ic-janela" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 9h18"/></symbol><symbol id="ic-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol><symbol id="ic-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="0.8"/></symbol><symbol id="ic-olho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="ic-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol><symbol id="ic-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></symbol><symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></symbol><symbol id="ic-coracao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol><symbol id="ic-presente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></symbol><symbol id="ic-passos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c2 0 2.5 3 2.5 5S9 11 8 11 5.5 10 5.5 8 6 3 8 3z"/><path d="M16 10c2 0 2.5 3 2.5 5s-1.5 3-2.5 3-2.5-1-2.5-3 .5-5 2.5-5z"/><path d="M6.5 13.5h3M14.5 20.5h3"/></symbol><symbol id="ic-carrinho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.5 11h11L21 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol><symbol id="ic-lista" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="0.8"/><circle cx="4.5" cy="12" r="0.8"/><circle cx="4.5" cy="18" r="0.8"/></symbol><symbol id="ic-inicio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l12 8-12 8z"/></symbol><symbol id="ic-raio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="ic-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3z"/></symbol><symbol id="ic-grava" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></symbol><symbol id="ic-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></symbol><symbol id="ic-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></symbol><symbol id="ic-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol><symbol id="ic-teclado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20v12H2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol><symbol id="ic-grafico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="ic-celular" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10v20H7zM11 18h2"/></symbol><symbol id="ic-filme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 9h18M3 15h18M8 5v4M16 5v4M8 15v4M16 15v4"/></symbol><symbol id="ic-sair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol><symbol id="ic-teste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></symbol><symbol id="ic-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
   </defs>
 </svg>
 
 <!-- fundo vivo -->
 <canvas id="fundo-vivo" aria-hidden="true"></canvas>
-<div class="granulado" aria-hidden="true"></div>
 <div class="luz-cursor" id="luz-cursor" aria-hidden="true"></div>
 
 <header class="barra" id="barra">
@@ -48,14 +49,12 @@
 
 <!-- ============ ABERTURA ============ -->
 <section class="abertura" id="abertura" data-cor="#9B5CFF" data-cor2="#5C3DFF">
-  <div class="raios"></div>
   <div class="piso"></div>
-  <canvas id="poeira"></canvas>
   <div class="conteudo miolo" id="abertura-conteudo">
     <div class="palco-logo surge" id="logo-abertura" data-cor="#9B5CFF" data-cor2="#E2D4FF" data-camadas="34" data-fundo="90"></div>
     <div class="olho surge d1">PILI</div>
-    <h1 class="surge d2">Feito para quem<br><span>vive ao vivo.</span></h1>
-    <p class="sub surge d3">Cinco programas, uma marca. Dos alertas ao som, tudo o que a sua live e o seu negócio precisam.</p>
+    <h1 class="surge d2">Os programas que<br><span>fazem a sua live rodar.</span></h1>
+    <p class="sub surge d3">Alertas e chat de 4 plataformas, live na horizontal e na vertical, robô de WhatsApp, som de jogo e áudio entre dois PCs. Tudo rodando no seu computador.</p>
     <div class="botoes surge d4">
       <a class="botao cheio" href="#catalogo">Ver o catálogo</a>
       <a class="botao whats" data-whats="Olá! Vim pelo site e quero saber mais sobre os programas da PILI." href="#"><svg><use href="#i-whats"/></svg>Falar no WhatsApp</a>
@@ -131,8 +130,8 @@
 
 <section class="detalhe-titulo" data-cor="#9B5CFF" data-cor2="#FFB020">
   <div class="miolo titulo-secao surge">
-    <h2>Cada detalhe.</h2>
-    <p>Tudo o que cada programa faz pela sua live e pelo seu negócio.</p>
+    <h2>Por dentro de cada programa.</h2>
+    <p>As telas de verdade, funcionando. Role para ver cada uma.</p>
   </div>
 </section>
 
@@ -149,11 +148,10 @@
           <a class="botao vazado" data-whats="Olá! Quero comprar o PILI ALERTS." href="#">Comprar ›</a>
         </div>
       </div>
-      <div class="vitrine surge" data-filme="alerts" title="Assistir ao filme do PILI ALERTS">
-        <div class="anel"></div><div class="anel"></div><div class="chao"></div>
-        <div class="logo-produto" data-cor="#9B5CFF" data-cor2="#D9C6FF"></div>
-        <div class="dica">▶ Toque para assistir</div>
-      </div>
+    </div>
+
+    <div class="vitrine-app surge" data-app="alerts">
+      <div class="janela-3d"><div class="app-tela" data-tela="alerts"></div></div>
     </div>
 
     <div class="numeros">
@@ -162,10 +160,10 @@
       <div class="numero surge d2"><strong>100%</strong><span>no seu computador, sem servidor da PILI no meio</span></div>
     </div>
     <div class="recursos">
-      <div class="recurso surge"><i>💬</i><div><b>Chat unificado</b><span>Mensagens de todas as plataformas conectadas aparecem juntas, na mesma janela.</span></div></div>
-      <div class="recurso surge d1"><i>🔔</i><div><b>Alertas personalizáveis</b><span>Avisos na tela quando alguém segue, entra, envia um presente ou vira membro — com imagem, texto e som próprios.</span></div></div>
-      <div class="recurso surge"><i>✂️</i><div><b>Editor de clipes</b><span>Recorte os melhores momentos da transmissão direto no programa, processado no seu computador.</span></div></div>
-      <div class="recurso surge d1"><i>🎙️</i><div><b>Narração por voz</b><span>Leitura das mensagens do chat em voz alta, com uma voz neural que roda totalmente sem internet.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-chat"/></svg></i><div><b>Chat unificado</b><span>Mensagens de todas as plataformas conectadas aparecem juntas, na mesma janela.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-sino"/></svg></i><div><b>Alertas personalizáveis</b><span>Avisos na tela quando alguém segue, entra, envia um presente ou vira membro — com imagem, texto e som próprios.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-tesoura"/></svg></i><div><b>Editor de clipes</b><span>Recorte os melhores momentos da transmissão direto no programa, processado no seu computador.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-mic"/></svg></i><div><b>Narração por voz</b><span>Leitura das mensagens do chat em voz alta, com uma voz neural que roda totalmente sem internet.</span></div></div>
     </div>
     <div class="google surge">
       <div class="g"><svg width="24" height="24" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.2-8.5 2.2-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></div>
@@ -192,22 +190,21 @@
           <a class="botao vazado" data-whats="Olá! Quero comprar o PILI Stream." href="#">Comprar ›</a>
         </div>
       </div>
-      <div class="vitrine surge" data-filme="stream" title="Assistir ao filme do PILI Stream">
-        <div class="anel"></div><div class="anel"></div><div class="chao"></div>
-        <div class="logo-produto" data-cor="#3D8BFF" data-cor2="#B5D3FF"></div>
-        <div class="dica">▶ Toque para assistir</div>
-      </div>
     </div>
+    <div class="vitrine-app surge" data-app="stream">
+      <div class="janela-3d"><div class="app-tela" data-tela="stream"></div></div>
+    </div>
+
     <div class="numeros">
       <div class="numero surge"><strong>2</strong><span>telas na mesma live: horizontal e vertical</span></div>
       <div class="numero surge d1"><strong>1</strong><span>live enviada para várias plataformas</span></div>
       <div class="numero surge d2"><strong>Sozinho</strong><span>ele se atualiza, sem você reinstalar nada</span></div>
     </div>
     <div class="recursos">
-      <div class="recurso surge"><i>📡</i><div><b>Várias plataformas de uma vez</b><span>Entre ao vivo em todas as suas plataformas com um clique.</span></div></div>
-      <div class="recurso surge d1"><i>🔗</i><div><b>Ligado ao PILI ALERTS</b><span>Seus alertas e o chat já aparecem no estúdio, sem configurar nada a mais.</span></div></div>
-      <div class="recurso surge"><i>🎚️</i><div><b>Volume por trilha</b><span>Jogo, microfone, música e alertas, cada um no seu controle.</span></div></div>
-      <div class="recurso surge d1"><i>⚙️</i><div><b>Qualidade por live</b><span>Cada plataforma recebe a qualidade certa para ela.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-antena"/></svg></i><div><b>Várias plataformas de uma vez</b><span>Entre ao vivo em todas as suas plataformas com um clique.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-link"/></svg></i><div><b>Ligado ao PILI ALERTS</b><span>Seus alertas e o chat já aparecem no estúdio, sem configurar nada a mais.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-trilhas"/></svg></i><div><b>Volume por trilha</b><span>Jogo, microfone, música e alertas, cada um no seu controle.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-ajuste"/></svg></i><div><b>Qualidade por live</b><span>Cada plataforma recebe a qualidade certa para ela.</span></div></div>
     </div>
   </div>
 </section>
@@ -225,22 +222,21 @@
           <a class="botao vazado" data-whats="Olá! Quero comprar o PILI BOT." href="#">Comprar ›</a>
         </div>
       </div>
-      <div class="vitrine surge" data-filme="bot" title="Assistir ao filme do PILI BOT">
-        <div class="anel"></div><div class="anel"></div><div class="chao"></div>
-        <div class="logo-produto" data-cor="#25D366" data-cor2="#A6F5C6"></div>
-        <div class="dica">▶ Toque para assistir</div>
-      </div>
     </div>
+    <div class="vitrine-app surge" data-app="bot">
+      <div class="janela-3d"><div class="app-tela" data-tela="bot"></div></div>
+    </div>
+
     <div class="numeros">
       <div class="numero surge"><strong>24h</strong><span>atendendo sem parar</span></div>
       <div class="numero surge d1"><strong>1 QR</strong><span>e ele já está ligado ao seu WhatsApp</span></div>
       <div class="numero surge d2"><strong>0</strong><span>linhas de código para montar as conversas</span></div>
     </div>
     <div class="recursos">
-      <div class="recurso surge"><i>🧩</i><div><b>Conversas em blocos</b><span>Monte o caminho do atendimento arrastando blocos. Exporte e importe quando quiser.</span></div></div>
-      <div class="recurso surge d1"><i>🧾</i><div><b>Contatos e pedidos</b><span>Cada pedido chega organizado. Encerrou? Um clique e o contato começa do zero.</span></div></div>
-      <div class="recurso surge"><i>✋</i><div><b>Assuma quando quiser</b><span>Pause o robô numa conversa e responda você mesmo.</span></div></div>
-      <div class="recurso surge d1"><i>👥</i><div><b>Equipe com permissões</b><span>Administrador vê tudo; atendente vê só os contatos e pedidos.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-blocos"/></svg></i><div><b>Conversas em blocos</b><span>Monte o caminho do atendimento arrastando blocos. Exporte e importe quando quiser.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-recibo"/></svg></i><div><b>Contatos e pedidos</b><span>Cada pedido chega organizado. Encerrou? Um clique e o contato começa do zero.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-assumir"/></svg></i><div><b>Assuma quando quiser</b><span>Pause o robô numa conversa e responda você mesmo.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-equipe"/></svg></i><div><b>Equipe com permissões</b><span>Administrador vê tudo; atendente vê só os contatos e pedidos.</span></div></div>
     </div>
   </div>
 </section>
@@ -258,22 +254,21 @@
           <a class="botao vazado" data-whats="Olá! Quero receber o PILI UPGRADE SOUND." href="#">Quero o meu ›</a>
         </div>
       </div>
-      <div class="vitrine surge" data-filme="upgrade" title="Assistir ao filme do PILI UPGRADE SOUND">
-        <div class="anel"></div><div class="anel"></div><div class="chao"></div>
-        <div class="logo-produto" data-cor="#FF3B5C" data-cor2="#FFB3C0"></div>
-        <div class="dica">▶ Toque para assistir</div>
-      </div>
     </div>
+    <div class="vitrine-app surge" data-app="upgrade">
+      <div class="janela-3d"><div class="app-tela" data-tela="upgrade"></div></div>
+    </div>
+
     <div class="numeros">
       <div class="numero surge"><strong>6.837</strong><span>medições de fones para escolher o seu</span></div>
       <div class="numero surge d1"><strong>7.1</strong><span>som virtual em volta de você</span></div>
       <div class="numero surge d2"><strong>~35 ms</strong><span>de atraso, ao vivo</span></div>
     </div>
     <div class="recursos">
-      <div class="recurso surge"><i>🎧</i><div><b>Perfil do seu fone</b><span>Escolha o modelo e a curva de som é ajustada para ele.</span></div></div>
-      <div class="recurso surge d1"><i>🔫</i><div><b>Controle de tiro</b><span>Na hora do disparo, a frente abaixa e os passos continuam lá.</span></div></div>
-      <div class="recurso surge"><i>🧭</i><div><b>Radar de direção</b><span>Suba ou abaixe cada lado do som com um toque no radar.</span></div></div>
-      <div class="recurso surge d1"><i>🌐</i><div><b>Som 7.1 virtual</b><span>Transforma o som em 7.1 e coloca cada alto-falante em volta da sua cabeça.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-fone"/></svg></i><div><b>Perfil do seu fone</b><span>Escolha o modelo e a curva de som é ajustada para ele.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-mira"/></svg></i><div><b>Controle de tiro</b><span>Na hora do disparo, a frente abaixa e os passos continuam lá.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-radar"/></svg></i><div><b>Radar de direção</b><span>Suba ou abaixe cada lado do som com um toque no radar.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-globo"/></svg></i><div><b>Som 7.1 virtual</b><span>Transforma o som em 7.1 e coloca cada alto-falante em volta da sua cabeça.</span></div></div>
     </div>
   </div>
 </section>
@@ -291,22 +286,21 @@
           <a class="botao vazado" data-whats="Olá! Quero comprar o PILI AUDIO." href="#">Comprar ›</a>
         </div>
       </div>
-      <div class="vitrine surge" data-filme="audio" title="Assistir ao filme do PILI AUDIO">
-        <div class="anel"></div><div class="anel"></div><div class="chao"></div>
-        <div class="logo-produto" data-cor="#FFB020" data-cor2="#FFDE9A"></div>
-        <div class="dica">▶ Toque para assistir</div>
-      </div>
     </div>
+    <div class="vitrine-app surge" data-app="audio">
+      <div class="janela-3d"><div class="app-tela" data-tela="audio"></div></div>
+    </div>
+
     <div class="numeros">
       <div class="numero surge"><strong>10</strong><span>faixas de som separadas</span></div>
       <div class="numero surge d1"><strong>2</strong><span>PCs, o mesmo app nos dois</span></div>
       <div class="numero surge d2"><strong>Auto</strong><span>acha os PCs da sua casa sozinho</span></div>
     </div>
     <div class="recursos">
-      <div class="recurso surge"><i>🪟</i><div><b>Separa por programa</b><span>Jogo, Discord, música e navegador, cada um na sua faixa.</span></div></div>
-      <div class="recurso surge d1"><i>🎛️</i><div><b>Rotas de mesa de som</b><span>Escolha para onde vai cada faixa, igual a uma mesa de verdade.</span></div></div>
-      <div class="recurso surge"><i>🧱</i><div><b>Complemento do OBS</b><span>Cada faixa aparece como uma fonte de som no OBS.</span></div></div>
-      <div class="recurso surge d1"><i>📶</i><div><b>Só a rede de casa</b><span>Nada sai da sua casa: os dois PCs conversam pela sua rede.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-janela"/></svg></i><div><b>Separa por programa</b><span>Jogo, Discord, música e navegador, cada um na sua faixa.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-trilhas"/></svg></i><div><b>Rotas de mesa de som</b><span>Escolha para onde vai cada faixa, igual a uma mesa de verdade.</span></div></div>
+      <div class="recurso surge"><i><svg><use href="#ic-plug"/></svg></i><div><b>Complemento do OBS</b><span>Cada faixa aparece como uma fonte de som no OBS.</span></div></div>
+      <div class="recurso surge d1"><i><svg><use href="#ic-wifi"/></svg></i><div><b>Só a rede de casa</b><span>Nada sai da sua casa: os dois PCs conversam pela sua rede.</span></div></div>
     </div>
   </div>
 </section>
@@ -326,7 +320,7 @@
         <ul><li>TikTok, YouTube, Twitch e Kick juntos</li><li>Alertas com imagem, texto e som</li><li>Editor de clipes e narração por voz</li><li>Login com o Google opcional</li></ul>
         <div class="preco">Preço<b>pelo WhatsApp</b></div>
         <a class="botao whats" data-whats="Olá! Quero comprar o PILI ALERTS." href="#"><svg><use href="#i-whats"/></svg>Comprar</a>
-        <button class="ver" data-filme="alerts">▶ Assistir ao filme</button>
+        <button class="ver" data-filme="alerts"><svg width="10" height="12"><use href="#i-play"/></svg> Assistir ao filme</button>
       </article>
       <article class="cartao surge d1" style="--c:#3D8BFF;--c2:#9CC4FF">
         <div class="mini" data-cor="#3D8BFF" data-cor2="#B5D3FF"></div>
@@ -335,7 +329,7 @@
         <ul><li>Várias plataformas na mesma live</li><li>Já ligado ao PILI ALERTS</li><li>Volume por trilha e qualidade por live</li><li>Atualização automática</li></ul>
         <div class="preco">Preço<b>pelo WhatsApp</b></div>
         <a class="botao whats" data-whats="Olá! Quero comprar o PILI Stream." href="#"><svg><use href="#i-whats"/></svg>Comprar</a>
-        <button class="ver" data-filme="stream">▶ Assistir ao filme</button>
+        <button class="ver" data-filme="stream"><svg width="10" height="12"><use href="#i-play"/></svg> Assistir ao filme</button>
       </article>
       <article class="cartao surge d2" style="--c:#25D366;--c2:#8BF0B5">
         <div class="mini" data-cor="#25D366" data-cor2="#A6F5C6"></div>
@@ -344,7 +338,7 @@
         <ul><li>Liga com um QR code</li><li>Conversas montadas em blocos</li><li>Contatos e pedidos organizados</li><li>Equipe com permissões</li></ul>
         <div class="preco">Preço<b>pelo WhatsApp</b></div>
         <a class="botao whats" data-whats="Olá! Quero comprar o PILI BOT." href="#"><svg><use href="#i-whats"/></svg>Comprar</a>
-        <button class="ver" data-filme="bot">▶ Assistir ao filme</button>
+        <button class="ver" data-filme="bot"><svg width="10" height="12"><use href="#i-play"/></svg> Assistir ao filme</button>
       </article>
       <article class="cartao surge" style="--c:#FF3B5C;--c2:#FF9FB0">
         <div class="mini" data-cor="#FF3B5C" data-cor2="#FFB3C0"></div>
@@ -353,7 +347,7 @@
         <ul><li>6.837 medições de fones</li><li>Som 7.1 virtual</li><li>Controle de tiro e radar de direção</li><li>Perfis com créditos AutoEQ e ArtTuneDB</li></ul>
         <div class="preco">Preço<b>Grátis</b></div>
         <a class="botao whats" data-whats="Olá! Quero receber o PILI UPGRADE SOUND." href="#"><svg><use href="#i-whats"/></svg>Quero o meu</a>
-        <button class="ver" data-filme="upgrade">▶ Assistir ao filme</button>
+        <button class="ver" data-filme="upgrade"><svg width="10" height="12"><use href="#i-play"/></svg> Assistir ao filme</button>
       </article>
       <article class="cartao surge d1" style="--c:#FFB020;--c2:#FFD480">
         <div class="mini" data-cor="#FFB020" data-cor2="#FFDE9A"></div>
@@ -362,7 +356,7 @@
         <ul><li>Até 10 faixas separadas por programa</li><li>Acha os PCs da casa sozinho</li><li>Cada faixa vira fonte no OBS</li><li>O mesmo app nos dois PCs</li></ul>
         <div class="preco">Preço<b>pelo WhatsApp</b></div>
         <a class="botao whats" data-whats="Olá! Quero comprar o PILI AUDIO." href="#"><svg><use href="#i-whats"/></svg>Comprar</a>
-        <button class="ver" data-filme="audio">▶ Assistir ao filme</button>
+        <button class="ver" data-filme="audio"><svg width="10" height="12"><use href="#i-play"/></svg> Assistir ao filme</button>
       </article>
     </div>
   </div>
@@ -371,7 +365,7 @@
 <!-- ============ CHAMADA FINAL ============ -->
 <section class="final" data-cor="#25D366" data-cor2="#9B5CFF">
   <div class="miolo">
-    <h2 class="surge">Pronto para<br>subir de nível?</h2>
+    <h2 class="surge">Escolha o seu<br>e chame no WhatsApp.</h2>
     <p class="surge d1">Fale direto no WhatsApp, tire as suas dúvidas e receba o seu programa hoje.</p>
     <div class="botoes surge d2">
       <a class="botao whats" data-whats="Olá! Vim pelo site e quero comprar um programa da PILI." href="#"><svg><use href="#i-whats"/></svg>Chamar no WhatsApp</a>
@@ -412,9 +406,10 @@
   </div>
 </div>
 
-<script src="assets/site.js?v=3"></script>
-<script src="assets/filmes.js?v=3"></script>
-<script src="assets/vivo.js?v=3"></script>
-<script src="assets/sensor.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
+<script src="assets/filmes.js?v=4"></script>
+<script src="assets/vivo.js?v=4"></script>
+<script src="assets/telas.js?v=4"></script>
+<script src="assets/sensor.js?v=4"></script>
 </body>
 </html>

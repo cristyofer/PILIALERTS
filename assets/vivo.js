@@ -29,69 +29,44 @@
 
   /* ---------- fundo vivo (placa de vídeo) ---------- */
   const cv = $('#fundo-vivo');
-  const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  const ctx = cv.getContext('2d');
   let desenhaFundo = () => {};
-  if (gl && !parado) {
-    const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-    const fs = `precision mediump float;
-uniform vec2 r;uniform float t;uniform vec3 c1;uniform vec3 c2;uniform vec2 m;uniform float s;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
- return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
-void main(){
- vec2 p=(gl_FragCoord.xy-.5*r)/r.y;
- float tt=t*.05;
- vec2 pp=p+vec2(0.,s);
- vec2 q=vec2(fbm(pp*1.3+vec2(tt,0.)),fbm(pp*1.3+vec2(5.2,1.3)-tt));
- vec2 w=vec2(fbm(pp*1.1+q*2.2+vec2(1.7,9.2)+tt*.7),fbm(pp*1.1+q*2.2+vec2(8.3,2.8)-tt*.5));
- float f=fbm(pp*1.2+w*2.);
- vec3 col=vec3(.010,.007,.020);
- col=mix(col,c1*.62,smoothstep(.34,.86,f));
- col=mix(col,c2*.55,smoothstep(.5,.95,w.x)*.75);
- col+=c1*pow(smoothstep(.58,1.,f),3.)*.8;
- float fio=abs(sin(pp.x*1.7+w.y*4.+tt*3.)*.45-pp.y+.15*sin(pp.x*3.1-tt*2.));
- col+=mix(c1,c2,.4)*(.03/(fio+.035))*smoothstep(1.3,.1,abs(p.x));
- float fio2=abs(sin(pp.x*1.2-w.x*3.-tt*2.)*.35-pp.y-.35);
- col+=mix(c2,vec3(1.),.2)*(.012/(fio2+.03))*smoothstep(1.3,.2,abs(p.x));
- float d=length(p-m);col+=c1*.1/(d*d*4.+.6);
- col*=smoothstep(2.,.15,length(p*vec2(.7,1.)));
- gl_FragColor=vec4(col,1.);
-}`;
-    const sh = (tipo, src) => { const o = gl.createShader(tipo); gl.shaderSource(o, src); gl.compileShader(o); return o; };
-    const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(pr);
-    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-      gl.useProgram(pr);
-      const b = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, b);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const a = gl.getAttribLocation(pr, 'a');
-      gl.enableVertexAttribArray(a);
-      gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      const u = (nome) => gl.getUniformLocation(pr, nome);
-      const U = { r: u('r'), t: u('t'), c1: u('c1'), c2: u('c2'), m: u('m'), s: u('s') };
-      const medir = () => {
-        const k = celular() ? .4 : .5;
-        cv.width = Math.round(innerWidth * k); cv.height = Math.round(innerHeight * k);
-        gl.viewport(0, 0, cv.width, cv.height);
-      };
-      medir(); addEventListener('resize', medir);
-      desenhaFundo = (t) => {
-        gl.uniform2f(U.r, cv.width, cv.height);
-        gl.uniform1f(U.t, t);
-        gl.uniform3fv(U.c1, corAtual.c1);
-        gl.uniform3fv(U.c2, corAtual.c2);
-        gl.uniform2f(U.m, (mx - innerWidth / 2) / innerHeight, (innerHeight / 2 - my) / innerHeight);
-        gl.uniform1f(U.s, scrollY / innerHeight * .18);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      };
-    }
-  } else {
-    cv.style.display = 'none';
-    document.body.style.background = 'radial-gradient(80% 60% at 50% 20%,#1a0d33,#030206 70%) fixed';
+  {
+    // linhas finas que se abrem em volta do mouse (ou da inclinação do celular)
+    let W = innerWidth, H = innerHeight, fx = W / 2, fy = H / 2;
+    const medir = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      W = innerWidth; H = innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    medir(); addEventListener('resize', medir);
+    desenhaFundo = (t, dt) => {
+      const k = 1 - Math.exp(-dt * 5);
+      fx += (mx - fx) * k; fy += (my - fy) * k;
+      ctx.clearRect(0, 0, W, H);
+      const cel = celular();
+      const linhas = cel ? 26 : 42, passo = cel ? 14 : 12, R = cel ? 130 : 210;
+      const gap = (H + 40) / linhas;
+      const desloc = (scrollY * .12) % gap;
+      const c1 = corAtual.c1.map((v) => Math.round(v * 255)).join(',');
+      const c2 = corAtual.c2.map((v) => Math.round(v * 255)).join(',');
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= linhas; i++) {
+        const y0 = i * gap - desloc - 20;
+        const perto = Math.exp(-((y0 - fy) ** 2) / (R * R * 1.4));
+        ctx.beginPath();
+        for (let x = -passo; x <= W + passo; x += passo) {
+          let y = y0 + Math.sin(x * .004 + t * .45 + i * .37) * 7 + Math.sin(x * .012 - t * .7 + i * 1.3) * 2.5;
+          const dx = x - fx, dy = y0 - fy;
+          y += Math.sign(dy || 1) * Math.exp(-(dx * dx + dy * dy) / (R * R)) * 34;
+          if (x === -passo) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        const meio = 1 - Math.min(1, Math.abs(y0 / H - .45) * 1.6);
+        ctx.strokeStyle = `rgba(${perto > .25 ? c2 : c1},${(.045 + .09 * meio + .32 * perto).toFixed(3)})`;
+        ctx.stroke();
+      }
+    };
   }
 
   /* ---------- passeio pelos produtos ---------- */
@@ -236,7 +211,7 @@ void main(){
     atualizaAbertura();
     const kl = 1 - Math.exp(-dt * 8); lx += (mx - lx) * kl; ly += (my - ly) * kl;
     luz.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`;
-    desenhaFundo(t);
+    desenhaFundo(t, dt);
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);

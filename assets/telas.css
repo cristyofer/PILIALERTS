@@ -1,0 +1,58 @@
+/* =========================================================
+   PILI — telas reais dos programas (redesenhadas em código)
+   cada tela tem 1280 x 760 e é escalada para caber
+   ========================================================= */
+.vitrine-app{position:relative;max-width:1120px;margin:64px auto 0;perspective:2200px}
+.janela-3d{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transform-origin:50% 90%;will-change:transform;border-radius:14px}
+.janela-3d::before{content:"";position:absolute;inset:-1px;border-radius:15px;pointer-events:none;z-index:3;padding:1px;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),var(--c),transparent 70%),linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.janela-3d::after{content:"";position:absolute;left:8%;right:8%;bottom:-60px;height:80px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 45%,transparent),transparent);filter:blur(30px);opacity:.55;pointer-events:none;transform:translateZ(-40px)}
+.app-tela{position:relative;width:100%;aspect-ratio:1280/760;border-radius:14px;overflow:hidden;background:#0e0d13;box-shadow:0 50px 120px -50px #000}
+.app-tela .app{position:absolute;left:0;top:0;width:1280px;height:760px;transform-origin:0 0}
+
+/* peça que sai da tela em 3D */
+.sai-3d{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:14px;background:#15141c;border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 24px 60px -18px rgba(0,0,0,.9);font-size:14px;line-height:1.25;white-space:nowrap;transform:translateZ(90px);will-change:transform,opacity}
+.sai-3d .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff}
+.sai-3d small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#8b8a94}
+.sai-3d b{font-weight:600}
+
+/* ---------- peças comuns dentro das telas ---------- */
+.app{background:#0e0d13;color:#e9e9ee;font:13px/1.35 var(--fonte);letter-spacing:0;text-align:left}
+.app *{box-sizing:border-box}
+.app-barra{height:34px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#09080d;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px;font-weight:700;letter-spacing:.08em}
+.app-barra svg.p{width:16px;height:16px}
+.app-barra .ctl{margin-left:auto;display:flex;gap:22px;color:#6f6e78;font-weight:400;font-size:14px}
+.app-corpo{position:absolute;top:34px;left:0;right:0;bottom:0}
+.pn{position:absolute;background:#15141b;border:1px solid rgba(255,255,255,.07);border-radius:10px;overflow:hidden}
+.pn-t{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#8b8a94;padding:10px 12px 8px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.pn-t .dir{margin-left:auto;display:flex;gap:10px;color:#5d5c66;letter-spacing:0}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 11px;border-radius:8px;background:#1d1c24;border:1px solid rgba(255,255,255,.07);font-size:11.5px;font-weight:600;color:#d8d8de;white-space:nowrap}
+.lat{position:absolute;left:0;top:0;bottom:0;width:64px;background:#0b0a0f;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:8px}
+.lat div{width:56px;padding:7px 0;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;color:#8b8a94;text-align:center}
+.lat div.on{background:rgba(255,255,255,.08);color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.feed{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.feed > *{flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;transform:translateY(0);opacity:1}
+.feed > .novo{transform:translateY(14px);opacity:0}
+.msg{display:flex;gap:8px;align-items:baseline;padding:5px 12px;font-size:12.5px;color:#cfcfd6}
+.msg .n{font-weight:700;white-space:nowrap}
+.msg .dot{transform:translateY(-1px)}
+.medidor{position:relative;border-radius:3px;overflow:hidden;background:linear-gradient(90deg,#2fd27a 0 70%,#f5c542 70% 88%,#ff4d5e 88%)}
+.medidor.v{background:linear-gradient(0deg,#2fd27a 0 70%,#f5c542 70% 88%,#ff4d5e 88%)}
+.medidor i{position:absolute;right:0;top:0;bottom:0;width:100%;background:#24232c}
+.medidor.v i{left:0;right:0;top:0;bottom:auto;width:auto;height:100%}
+.chave{width:30px;height:17px;border-radius:9px;background:#3a3946;position:relative;flex:none}
+.chave::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+.chave.on{background:var(--ac,#8b5cf6)}
+.chave.on::after{left:15px}
+
+@media (max-width:900px){
+  .vitrine-app{margin-top:40px;perspective:1200px}
+  .sai-3d{font-size:11px;padding:8px 10px 8px 8px;gap:8px;border-radius:10px}
+  .sai-3d .ic{width:26px;height:26px;border-radius:7px}
+  .sai-3d .ic svg{width:15px;height:15px}
+  .sai-3d small{font-size:8.5px}
+  .app-tela,.janela-3d{border-radius:10px}
+}

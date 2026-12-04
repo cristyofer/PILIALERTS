@@ -3,7 +3,7 @@
    palco de 1280 x 720, escalado para caber na tela
    ========================================================= */
 (() => {
-  const { logo3D, linkWhats } = window.PILI;
+  const { logo3D, linkWhats, icone } = window.PILI;
   const $ = (s) => document.querySelector(s);
   const cinema = $('#cinema'), palco = $('#palco'), quadro = $('#quadro'), legenda = $('#legenda');
   const linha = $('#linha'), barraTempo = linha.querySelector('i'), bolinha = linha.querySelector('b');
@@ -167,14 +167,14 @@
         monta(c, P) {
           const ti = titulo(c, 'Alertas do *seu* *jeito.*');
           const aneis = [0, 1, 2].map(() => h(c, 'div', '', `position:absolute;left:640px;top:390px;width:10px;height:10px;border-radius:50%;border:2px solid ${P.c};opacity:0`));
-          const card = (rot, nome, icone, cor) => {
+          const card = (rot, nome, ic, cor) => {
             const k = h(c, 'div', 'f-caixa', `left:330px;top:270px;width:620px;height:240px;display:flex;align-items:center;gap:30px;padding:0 40px;background:linear-gradient(135deg,rgba(40,24,70,.95),rgba(16,12,24,.95));border-color:${cor}66`);
-            h(k, 'div', '', `flex:none;width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font-size:62px;background:radial-gradient(circle at 35% 30%,${cor},#1a1024);box-shadow:0 0 50px ${cor}88`, icone);
+            h(k, 'div', '', `flex:none;width:130px;height:130px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,${cor},#1a1024);box-shadow:0 0 50px ${cor}88`, icone(ic, 64));
             h(k, 'div', '', '', `<div style="font-size:20px;font-weight:700;letter-spacing:.18em;color:${cor}">${rot}</div><div style="font-size:46px;font-weight:700;letter-spacing:-.03em;margin-top:4px">${nome}</div>`);
             return k;
           };
-          const a1 = card('NOVO SEGUIDOR', '@lucas_gamer', '💜', P.c);
-          const a2 = card('PRESENTE · TIKTOK', '@ana.live · 5 Leões', '🦁', '#ff2d6f');
+          const a1 = card('NOVO SEGUIDOR', '@lucas_gamer', 'coracao', P.c);
+          const a2 = card('PRESENTE · TIKTOK', '@ana.live · 5 Leões', 'presente', '#ff2d6f');
           const conf = Array.from({ length: 36 }, (_, i) => {
             const cor = [P.c, P.c2, '#ff2d6f', '#ffd166', '#53fc18'][i % 5];
             return { el: h(c, 'div', '', `position:absolute;left:0;top:0;width:${8 + (i % 3) * 3}px;height:${12 + (i % 4) * 2}px;border-radius:2px;background:${cor};opacity:0`), a: (i / 36) * Math.PI * 2 + Math.sin(i) * .3, v: 260 + (i * 37) % 220 };
@@ -216,14 +216,14 @@
           const v = caixa(c, 110, 200, 500, 380, 'NARRAÇÃO POR VOZ');
           const bolha = h(v, 'div', '', 'position:absolute;left:24px;right:24px;top:80px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.06);font-size:24px', '<b style="color:#C9B0FF">GuiFPS</b> &nbsp;bora, Pili! que jogada 🔥');
           const barras = Array.from({ length: 34 }, (_, i) => h(v, 'div', '', `position:absolute;bottom:60px;left:${30 + i * 13.2}px;width:8px;border-radius:4px;background:linear-gradient(${P.c2},${P.c})`));
-          h(v, 'div', '', 'position:absolute;left:24px;bottom:22px;font-size:15px;color:#a1a1a6', '🔊 voz neural · funciona sem internet');
+          h(v, 'div', '', 'position:absolute;left:24px;bottom:22px;font-size:15px;color:#a1a1a6', `${icone('volume', 18)} voz neural · funciona sem internet`);
           const k = caixa(c, 670, 200, 500, 380, 'EDITOR DE CLIPES');
           const tela = h(k, 'div', '', `position:absolute;left:24px;right:24px;top:72px;height:170px;border-radius:14px;background:linear-gradient(135deg,#2a1745,#0e0a18);overflow:hidden`);
           const mira = h(tela, 'div', '', 'position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border:2px solid rgba(255,255,255,.7);border-radius:50%');
           const trilha = h(k, 'div', '', 'position:absolute;left:24px;right:24px;top:265px;height:46px;border-radius:10px;background:repeating-linear-gradient(90deg,#241a33 0 38px,#1a1326 38px 76px)');
           const sel = h(trilha, 'div', '', `position:absolute;top:-3px;bottom:-3px;border:3px solid ${P.c2};border-radius:10px;background:${P.c}33`);
           const cab = h(trilha, 'div', '', 'position:absolute;top:-10px;bottom:-10px;width:3px;background:#fff;border-radius:2px');
-          const ok = h(k, 'div', '', `position:absolute;left:24px;bottom:20px;font-size:18px;font-weight:600;color:${P.c2}`, '✂️ Clipe salvo · 00:42');
+          const ok = h(k, 'div', '', `position:absolute;left:24px;bottom:20px;font-size:18px;font-weight:600;color:${P.c2}`, `${icone('tesoura', 20)} Clipe salvo · 00:42`);
           return (t) => {
             ti(t);
             entra(v, fase(t, .2, .8), -50, 0);
@@ -288,8 +288,8 @@
             entra(V, fase(t, .45, .9), 80, 0);
             entra(r1, fase(t, 1.1, .6), 0, 10); entra(r2, fase(t, 1.2, .6), 0, 10);
             jh(t); jv(t);
-            vh.textContent = `👁 ${Math.round(820 + t * 180).toLocaleString('pt-BR')}`;
-            vv.textContent = `👁 ${Math.round(1400 + t * 260).toLocaleString('pt-BR')}`;
+            vh.innerHTML = `${icone('olho', 18)} ${Math.round(820 + t * 180).toLocaleString('pt-BR')}`;
+            vv.innerHTML = `${icone('olho', 18)} ${Math.round(1400 + t * 260).toLocaleString('pt-BR')}`;
           };
         },
       },
@@ -364,7 +364,7 @@
             return b;
           });
           const itens = [
-            ['✓ PILI ALERTS conectado', '#25D366'],
+            ['PILI ALERTS conectado', '#25D366'],
             ['TikTok · 1080p · 60 qps', PLAT[0][1]],
             ['YouTube · 1440p · 60 qps', PLAT[1][1]],
             ['Twitch · 1080p · 60 qps', PLAT[2][1]],
@@ -403,7 +403,7 @@
           const olho = (x, y) => { g.fillStyle = '#fff'; g.fillRect(x * s - s, y * s - s, 9 * s, 9 * s); g.fillStyle = '#0b0b0f'; g.fillRect(x * s, y * s, 7 * s, 7 * s); g.fillStyle = '#fff'; g.fillRect(x * s + s, y * s + s, 5 * s, 5 * s); g.fillStyle = '#0b0b0f'; g.fillRect(x * s + 2 * s, y * s + 2 * s, 3 * s, 3 * s); };
           olho(0, 0); olho(18, 0); olho(0, 18);
           const scan = h(moldura, 'div', '', `position:absolute;left:10px;right:10px;height:4px;border-radius:2px;background:${P.c};box-shadow:0 0 20px 4px ${P.c}`);
-          const ok = h(c, 'div', '', `position:absolute;left:560px;top:260px;width:160px;height:160px;border-radius:50%;background:${P.c};display:grid;place-items:center;font-size:90px;color:#04120a;font-weight:800;box-shadow:0 0 80px ${P.c}`, '✓');
+          const ok = h(c, 'div', '', `position:absolute;left:560px;top:260px;width:160px;height:160px;border-radius:50%;background:${P.c};display:grid;place-items:center;color:#04120a;box-shadow:0 0 80px ${P.c}`, icone('check', 96));
           const tx = h(c, 'div', 'f-grande', `top:545px;font-size:34px;color:${P.c2}`, 'Conectado ao WhatsApp');
           return (t) => {
             ti(t);
@@ -436,7 +436,7 @@
           const bolhas = falas.map(([, q, txt]) => h(corpo, 'div', '', `position:absolute;${q === 'c' ? 'left:16px;background:#202c33' : 'right:16px;background:#005c4b'};max-width:300px;padding:10px 14px;border-radius:14px;font-size:17px;line-height:1.35;opacity:0`, txt));
           const digitando = h(corpo, 'div', '', 'position:absolute;right:16px;padding:12px 16px;border-radius:14px;background:#005c4b;font-size:20px;letter-spacing:3px;opacity:0', '•••');
           const selo = h(c, 'div', 'f-chip', `left:880px;top:300px;font-size:24px`, `<i style="background:${P.c};box-shadow:0 0 12px ${P.c}"></i>Respondeu em 1 s`);
-          const selo2 = h(c, 'div', 'f-chip', `left:140px;top:420px;font-size:24px`, '🌙 03:12 da manhã');
+          const selo2 = h(c, 'div', 'f-chip', `left:140px;top:420px;font-size:24px`, `${icone('lua', 22)} 03:12 da manhã`);
           return (t) => {
             ti(t);
             entra(cel, fase(t, .1, .8), 0, 60);
@@ -464,7 +464,7 @@
         d: 5, fala: 'Você monta as conversas em blocos, sem programar nada, e recebe cada pedido organizado.',
         monta(c, P) {
           const ti = titulo(c, 'Monte em *blocos.* Receba *pedidos.*');
-          const nomes = [['Início', '👋'], ['Menu', '📋'], ['Pedido', '🛒'], ['Fim', '✅']];
+          const nomes = [['Início', 'inicio'], ['Menu', 'lista'], ['Pedido', 'carrinho'], ['Fim', 'check']];
           const ns = 'http://www.w3.org/2000/svg';
           const svg = document.createElementNS(ns, 'svg');
           svg.setAttribute('width', '1280'); svg.setAttribute('height', '720');
@@ -478,7 +478,7 @@
             p.setAttribute('stroke-dasharray', '80'); svg.appendChild(p);
             return p;
           });
-          const blocos = nomes.map(([n, ic], i) => h(c, 'div', 'f-caixa', `left:${140 + i * 270}px;top:235px;width:200px;height:110px;display:flex;align-items:center;gap:14px;padding:0 20px;font-size:26px;font-weight:700;border-color:${P.c}55`, `<span style="font-size:34px">${ic}</span>${n}`));
+          const blocos = nomes.map(([n, ic], i) => h(c, 'div', 'f-caixa', `left:${140 + i * 270}px;top:235px;width:200px;height:110px;display:flex;align-items:center;gap:14px;padding:0 20px;font-size:26px;font-weight:700;border-color:${P.c}55`, `<span style="color:${P.c2};display:flex">${icone(ic, 32)}</span>${n}`));
           const pedidos = [['Maria', '2 itens · entrega'], ['João', '1 item · retirada'], ['Bia', '3 itens · entrega']].map(([n, d], i) =>
             h(c, 'div', 'f-caixa', `left:${190 + i * 310}px;top:420px;width:280px;height:120px;padding:18px 20px`, `<div style="font-size:14px;font-weight:700;letter-spacing:.14em;color:${P.c2}">NOVO PEDIDO</div><div style="font-size:28px;font-weight:700;margin-top:4px">${n}</div><div style="font-size:16px;color:#a1a1a6">${d}</div>`));
           return (t) => {
@@ -571,12 +571,12 @@
             const rad = (a - 90) * Math.PI / 180;
             return h(c, 'div', '', `position:absolute;left:${cx + Math.cos(rad) * (r + 34) - 22}px;top:${cy + Math.sin(rad) * (r + 34) - 22}px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:#15131b;border:1px solid rgba(255,255,255,.15)`, n);
           });
-          h(c, 'div', '', `position:absolute;left:${cx - 18}px;top:${cy - 18}px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 0 30px #fff8;display:grid;place-items:center;font-size:18px`, '🎧');
+          h(c, 'div', '', `position:absolute;left:${cx - 18}px;top:${cy - 18}px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 0 30px #fff8;display:grid;place-items:center;color:#111`, icone('fone', 20));
           const ang = (-140 - 90) * Math.PI / 180;
           const ex = cx + Math.cos(ang) * r * .72, ey = cy + Math.sin(ang) * r * .72;
           const inimigo = h(c, 'div', '', `position:absolute;left:${ex - 14}px;top:${ey - 14}px;width:28px;height:28px;border-radius:50%;background:${P.c};box-shadow:0 0 30px ${P.c}`);
           const onda = h(c, 'div', '', `position:absolute;border-radius:50%;border:2px solid ${P.c}`);
-          const rot = h(c, 'div', 'f-chip', `left:60px;top:560px;font-size:22px;border-color:${P.c}66`, '👣 Passos · atrás à esquerda');
+          const rot = h(c, 'div', 'f-chip', `left:60px;top:560px;font-size:22px;border-color:${P.c}66`, `${icone('passos', 22)} Passos · atrás à esquerda`);
           const sete = h(c, 'div', 'f-chip', 'left:960px;top:250px;font-size:22px', '7.1 virtual');
           return (t) => {
             ti(t);
@@ -611,8 +611,8 @@
             h(painel, 'div', '', `position:absolute;left:30px;top:${y - 4}px;font-size:16px;color:#a1a1a6;width:150px`, rot);
             return Array.from({ length: 64 }, (_, i) => h(painel, 'div', '', `position:absolute;left:${190 + i * 12.4}px;width:7px;border-radius:4px;background:${cor}`));
           };
-          const arma = fila(170, '🔫 Sua arma', P.c);
-          const passos = fila(330, '👣 Inimigo', '#ffffff');
+          const arma = fila(170, 'Sua arma', P.c);
+          const passos = fila(330, 'Passos do inimigo', '#ffffff');
           return (t) => {
             ti(t);
             entra(painel, fase(t, .1, .8), 0, 50);
@@ -766,7 +766,7 @@
 
   /* ---------- tocador ---------- */
   let filme = null, tempo = 0, tocando = false, idx = -1, atual = null, segurou = 0, antes = 0, grade = null;
-  const icone = () => {
+  const iconeTocar = () => {
     btTocar.innerHTML = tocando
       ? '<svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="#fff"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="#fff"/></svg>'
       : '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"/></svg>';
@@ -799,7 +799,7 @@
     cinema.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     escala();
-    tempo = 0; idx = -1; atual = null; tocando = true; icone();
+    tempo = 0; idx = -1; atual = null; tocando = true; iconeTocar();
   }
   function fechar() {
     tocando = false; calar();
@@ -839,7 +839,7 @@
       const fimCena = ini + filme.cenas[i].d;
       // espera a voz terminar a frase antes de trocar de cena (no máximo 3 s)
       if (vozLigada && falando && tempo > fimCena - .05 && segurou < 3) { tempo = fimCena - .05; segurou += dt; }
-      if (tempo >= total()) { tempo = total(); tocando = false; icone(); }
+      if (tempo >= total()) { tempo = total(); tocando = false; iconeTocar(); }
     }
     if (filme && cinema.classList.contains('aberto')) mostra();
     requestAnimationFrame(quadroLoop);
@@ -856,10 +856,10 @@
   btTocar.addEventListener('click', () => {
     if (!filme) return;
     if (!tocando && tempo >= total()) { tempo = 0; idx = -1; }
-    tocando = !tocando; icone();
+    tocando = !tocando; iconeTocar();
     if (temVoz) { if (tocando) speechSynthesis.resume(); else speechSynthesis.pause(); }
   });
-  btDeNovo.addEventListener('click', () => { calar(); tempo = 0; idx = -1; tocando = true; icone(); });
+  btDeNovo.addEventListener('click', () => { calar(); tempo = 0; idx = -1; tocando = true; iconeTocar(); });
   btVoz.addEventListener('click', () => { vozLigada = !vozLigada; if (!vozLigada) calar(); pintaVoz(); });
   linha.addEventListener('click', (e) => {
     if (!filme) return;
@@ -875,5 +875,5 @@
   });
 
   window.PILI.abrirFilme = abrir;
-  window.PILI.irPara = (s, pausar) => { calar(); tempo = s; idx = -1; if (pausar) { tocando = false; icone(); } };
+  window.PILI.irPara = (s, pausar) => { calar(); tempo = s; idx = -1; if (pausar) { tocando = false; iconeTocar(); } };
 })();

@@ -109,3 +109,45 @@ body.com-sensor .abertura .raios{translate:calc(var(--incl-x,0) * 70px) calc(var
 body.com-sensor .abertura .piso{translate:calc(var(--incl-x,0) * -40px) 0}
 body.com-sensor .passeio-gigante span{translate:calc(var(--incl-x,0) * -60px) 0}
 body.com-sensor .passeio-orbita{translate:calc(var(--incl-x,0) * 26px) calc(var(--incl-y,0) * 18px)}
+
+/* =========================================================
+   VISUAL 3 — limpeza: menos efeito, mais produto
+   ========================================================= */
+:root{--raio-card:18px;--borda:rgba(255,255,255,.09);--superficie:rgba(13,12,18,.9);--esp:12px}
+body{background:#050507}
+.luz-cursor{display:none}
+/* letras sem degradê */
+.abertura h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#8e8e96;animation:none}
+.produto h2 .cor{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--c2)}
+.numero strong{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
+.passeio-item .frase-grande span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--c2)}
+/* botões sem brilho exagerado */
+.botao.cheio,.botao.whats{box-shadow:none}
+.botao.cheio::after{display:none}
+/* cartões: superfície lisa e linha fina que acende perto do mouse */
+.numero,.recurso,.cartao,.google{background:var(--superficie);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--borda);border-radius:var(--raio-card)}
+.numero::after,.recurso::after,.cartao::after,.google::after{padding:1px;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),var(--c,#9B5CFF),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.recurso:hover{transform:none;border-color:var(--borda)}
+.recurso i{background:none;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:11px;color:var(--c2)}
+.recurso i svg{width:20px;height:20px}
+.numeros,.recursos{gap:var(--esp)}
+.numeros{margin-top:var(--esp)}
+.recursos,.google{margin-top:var(--esp)}
+.numero{padding:24px}
+.recurso{padding:22px}
+/* produto: texto em cima, centralizado; a tela do programa embaixo */
+.produto{padding:140px 0 120px}
+.produto::before{opacity:.2}
+.produto .grade{display:block}
+.produto .texto{max-width:760px;margin:0 auto;text-align:center}
+.produto .texto > p{margin-left:auto;margin-right:auto}
+.produto .nome{justify-content:center}
+.produto .botoes{justify-content:center}
+.produto .vitrine-app + .numeros{margin-top:80px}
+.abertura .piso{opacity:.55}
+.passeio-gigante span{-webkit-text-stroke:1px rgba(255,255,255,.07)}
+@media (max-width:900px){
+  .produto{padding:100px 0 80px}
+  .produto .vitrine-app + .numeros{margin-top:56px}
+}
